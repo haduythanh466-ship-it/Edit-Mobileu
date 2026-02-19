@@ -1,0 +1,52 @@
+--[[
+    AUTO FRUIT - SIÊU NHẸ CHO MÁY YẾU
+    Chỉ giữ tính năng chính, xóa hết đồ họa
+]]
+
+-- TẮT HẾT HIỆU ỨNG
+settings().Rendering.QualityLevel = 1
+game:GetService("RunService"):Set3dRenderingEnabled(false)
+
+-- BIẾN CƠ BẢN
+local plr = game.Players.LocalPlayer
+local Run = game:GetService("RunService").RenderStepped
+
+-- CHỈ NHẶT TRÁI NGON
+local fruitList = {
+    Dragon = true, Dough = true, Leopard = true,
+    Venom = true, Spirit = true, Control = true
+}
+
+-- VÒNG LẶP CHÍNH - RẤT NHẸ
+spawn(function()
+    while wait(3) do  -- Tăng lên 3 giây/lần
+        pcall(function()
+            local char = plr.Character
+            if not char then return end
+            
+            local root = char:FindFirstChild("HumanoidRootPart")
+            if not root then return end
+            
+            -- Chỉ tìm trái gần (bán kính 100)
+            for _, fruit in pairs(workspace:GetChildren()) do
+                if fruit:IsA("Part") and fruit.Name == "Fruit" then
+                    local dist = (fruit.Position - root.Position).Magnitude
+                    if dist < 100 then
+                        root.CFrame = CFrame.new(fruit.Position)
+                        wait(0.1)
+                        firetouchinterest(fruit, root, 0)
+                        wait(0.05)
+                        firetouchinterest(fruit, root, 1)
+                    end
+                end
+            end
+        end)
+    end
+end)
+
+-- THÔNG BÁO NHẸ
+game:StarterGui:SetCore("SendNotification", {
+    Title = "⚡ AUTO FRUIT LITE",
+    Text = "Đã bật (chế độ siêu nhẹ)",
+    Duration = 2
+})
